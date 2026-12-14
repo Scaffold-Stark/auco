@@ -68,7 +68,6 @@ describe('StarknetIndexer', () => {
 
   it('should resolve start block from contract address nonce lookup', async () => {
     const contractAddress = '0x4718f5a0fc34cc1af16a1cdee98ffb20c31f5cd61d6ab07201858f4287c938d';
-    const normalizedAddress = contractAddress.toLowerCase();
     const mockDbHandler = {
       isConnected: jest.fn().mockReturnValue(true),
       connect: jest.fn().mockResolvedValue(undefined),
@@ -1049,10 +1048,10 @@ describe('StarknetIndexer', () => {
     });
 
     it('should handle WebSocket close event when indexer is started', async () => {
-      let closeHandler: Function | undefined;
+      let closeHandler: ((...args: any[]) => void) | undefined;
 
       // Capture the close handler
-      mockWsChannel.on.mockImplementation((event: string, handler: Function) => {
+      mockWsChannel.on.mockImplementation((event: string, handler: (...args: any[]) => void) => {
         if (event === 'close') {
           closeHandler = handler;
         }
@@ -1075,10 +1074,10 @@ describe('StarknetIndexer', () => {
     });
 
     it('should not attempt reconnection when indexer is stopped', async () => {
-      let closeHandler: Function | undefined;
+      let closeHandler: ((...args: any[]) => void) | undefined;
 
       // Capture the close handler
-      mockWsChannel.on.mockImplementation((event: string, handler: Function) => {
+      mockWsChannel.on.mockImplementation((event: string, handler: (...args: any[]) => void) => {
         if (event === 'close') {
           closeHandler = handler;
         }
@@ -1098,10 +1097,10 @@ describe('StarknetIndexer', () => {
     });
 
     it('should handle reorg messages from WebSocket', async () => {
-      let messageHandler: Function | undefined;
+      let messageHandler: ((...args: any[]) => void) | undefined;
 
       // Capture the message handler
-      mockWsChannel.on.mockImplementation((event: string, handler: Function) => {
+      mockWsChannel.on.mockImplementation((event: string, handler: (...args: any[]) => void) => {
         if (event === 'message') {
           messageHandler = handler;
         }
@@ -1157,8 +1156,6 @@ describe('StarknetIndexer', () => {
     });
 
     it('should start and stop progress UI loop', () => {
-      const progressUiShutdown = (mockIndexer as any).progressUiShutdown;
-
       (mockIndexer as any).startProgressUiLoop();
       expect((mockIndexer as any).progressUiShutdown).toBeDefined();
 
