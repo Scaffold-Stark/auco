@@ -30,14 +30,6 @@ function success(message: string) {
   console.log(`${colors.green}✓${colors.reset} ${message}`);
 }
 
-function info(message: string) {
-  console.log(`${colors.cyan}ℹ${colors.reset} ${message}`);
-}
-
-function warn(message: string) {
-  console.log(`${colors.yellow}⚠${colors.reset} ${message}`);
-}
-
 function error(message: string) {
   console.log(`${colors.red}✗${colors.reset} ${message}`);
 }

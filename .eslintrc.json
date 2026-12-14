@@ -3,7 +3,8 @@
   "parserOptions": {
     "project": [
       "./tsconfig.json",
-      "./packages/*/tsconfig.json"
+      "./packages/*/tsconfig.json",
+      "./packages/*/tsconfig.eslint.json"
     ],
     "tsconfigRootDir": ".",
     "sourceType": "module"

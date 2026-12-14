@@ -8,7 +8,8 @@ describe('findContractDeploymentBlock', () => {
   });
 
   // Well-known contract on Sepolia testnet
-  const deployedContractAddress = '0x4718f5a0fc34cc1af16a1cdee98ffb20c31f5cd61d6ab07201858f4287c938d';
+  const deployedContractAddress =
+    '0x4718f5a0fc34cc1af16a1cdee98ffb20c31f5cd61d6ab07201858f4287c938d';
 
   it('should find deployment block for an existing contract', async () => {
     const deploymentBlock = await findContractDeploymentBlock(provider, deployedContractAddress);
@@ -25,9 +26,9 @@ describe('findContractDeploymentBlock', () => {
     // Use an address that doesn't exist (random address)
     const nonExistentAddress = '0x1234567890123456789012345678901234567890123456789012345678901234';
 
-    await expect(
-      findContractDeploymentBlock(provider, nonExistentAddress)
-    ).rejects.toThrow('Unable to find deployment block for contract');
+    await expect(findContractDeploymentBlock(provider, nonExistentAddress)).rejects.toThrow(
+      'Unable to find deployment block for contract'
+    );
   }, 30000);
 
   it('should efficiently find deployment block using binary search', async () => {
@@ -47,4 +48,3 @@ describe('findContractDeploymentBlock', () => {
     expect(rpcCallCount.count).toBeLessThan(50); // Should be much less than linear search
   }, 30000);
 });
-
