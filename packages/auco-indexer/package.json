@@ -14,7 +14,7 @@
     "commander": "^11.1.0",
     "mysql2": "^3.14.1",
     "pg": "^8.11.0",
-    "starknet": "9.3.0",
+    "starknet": "10.8.0",
     "terminal-size": "^4.0.0"
   },
   "bin": {
@@ -26,5 +26,3 @@
     "LICENSE"
   ]
 }
-
-
